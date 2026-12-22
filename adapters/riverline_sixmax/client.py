@@ -4,6 +4,7 @@ The product owns its final TypeScript provider. This client exercises the same
 identity, source, legal-action, deadline and process-generation requirements.
 """
 
+import errno
 import math
 from pathlib import Path
 from queue import Empty, Full, Queue
@@ -152,4 +153,11 @@ class Client:
                     pass
             for stream in (child.stdin, child.stdout):
                 if stream is not None:
-                    stream.close()
+                    try:
+                        stream.close()
+                    except OSError as error:
+                        # Closing a buffered input pipe may flush after the
+                        # worker exits. Windows can report EINVAL in this case.
+                        if (stream is not child.stdin or child.poll() is None
+                                or error.errno not in (errno.EPIPE, errno.EINVAL)):
+                            raise
