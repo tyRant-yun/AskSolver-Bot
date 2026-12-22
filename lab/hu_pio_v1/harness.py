@@ -9,6 +9,8 @@ import subprocess
 import threading
 import uuid
 
+from lab.product_rules import rules_command
+
 PROVIDER = 'hu-v2.2.2-experimental'
 DECK = tuple(r + s for r in '23456789TJQKA' for s in 'cdhs')
 REQUEST_FIELDS = frozenset('''contract requestId handId sessionId revision sequence playerId
@@ -121,9 +123,7 @@ class JsonProcess:
 class Rules:
     def __init__(self, product):
         product = Path(product)
-        self.process = JsonProcess(
-            [str(product / '.venv-rules/Scripts/python.exe'), '-B', '-u',
-             str(product / 'engines/rules/helper.py')], product)
+        self.process = JsonProcess(rules_command(product), product)
 
     def replay(self, deck, actions=(), *, starts=(10000, 10000), dealer=1, trace=None):
         if dealer not in (0, 1):

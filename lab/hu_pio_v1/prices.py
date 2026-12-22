@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from time import perf_counter
 
-from .baseline import deck_for, read, verify_identity
+from .baseline import historical_product_root, read, verify_identity
 from .harness import (DECK, PROVIDER, ProductBot, ProtocolError, Rules, fingerprint,
                       observation, validate_action)
 
@@ -226,7 +226,7 @@ def execute_prices(spec_path, output):
     if fingerprint(baseline_path) != spec['baselineSpecSha256']:
         raise ValueError('baseline_spec_changed')
     baseline = read(baseline_path)
-    product = Path(baseline['productRoot']).resolve()
+    product = historical_product_root(baseline)
     output = Path(output).resolve()
     root = (product / baseline['outputRoot']).resolve()
     if output == root or not output.is_relative_to(root):

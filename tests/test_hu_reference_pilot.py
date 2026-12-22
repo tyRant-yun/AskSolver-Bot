@@ -7,6 +7,7 @@ from hu_cfr_reference.contracts import legal_action
 from lab.hu_reference.pilot import (BASELINE, ROOT, SEEDS, STYLE, Peer, prepare_baseline,
                                     statistics_for)
 from lab.hu_pio_v1.harness import DECK, Rules, observation
+from lab.product_rules import product_root
 
 
 def test_paired_deal_statistic_uses_deals_not_individual_actions():
@@ -20,7 +21,7 @@ def test_paired_deal_statistic_uses_deals_not_individual_actions():
 
 
 def test_original_worker_and_independent_style_receive_only_real_public_observations(tmp_path):
-    rules = Rules('E:/poker_coach')
+    rules = Rules(product_root())
     baseline = Peer(prepare_baseline(tmp_path / 'baseline'), BASELINE)
     style = Peer([sys.executable, '-B', '-u', '-m', 'lab.hu_reference.style_worker'], STYLE)
     try:

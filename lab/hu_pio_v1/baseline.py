@@ -2,6 +2,7 @@
 from collections import Counter
 import importlib.util
 import json
+import os
 from pathlib import Path
 import random
 import subprocess
@@ -22,8 +23,12 @@ def git(root, *args):
     return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
 
 
+def historical_product_root(spec):
+    return Path(os.environ.get('RIVERLINE_HU_PIO_PRODUCT_ROOT', spec['productRoot'])).resolve()
+
+
 def verify_identity(spec):
-    product = Path(spec['productRoot']).resolve()
+    product = historical_product_root(spec)
     if git(product, 'rev-parse', 'HEAD') != spec['productCommit']:
         raise ValueError('product_commit_changed')
     expected_drivers = spec['productArtifactHashes']
@@ -173,7 +178,7 @@ def check_hidden_state(rules, bot):
 
 def execute(command, spec_path, output):
     spec = read(spec_path)
-    product = Path(spec['productRoot']).resolve()
+    product = historical_product_root(spec)
     root = (product / spec['outputRoot']).resolve()
     output = Path(output).resolve()
     if output == root or not output.is_relative_to(root):

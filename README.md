@@ -18,12 +18,14 @@ Riverline Bot 是独立的德州扑克练习对手运行时、离线评测与产
 ```powershell
 py -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements-dev.txt
-.venv/Scripts/python.exe -m pytest -q --import-mode=importlib
+.venv/Scripts/python.exe -m pytest -q --import-mode=importlib tests/test_riverline_adapter_depth.py
 .venv/Scripts/python.exe scripts/package-core.py
 .venv/Scripts/python.exe adapters/riverline/worker.py build/core
 ```
 
 最后一条启动本地 worker，等待标准输入 JSONL。`build/core/` 是产品集成用的固定五文件包。若改策略，必须更新版本与指纹，再验收产品适配，不能沿用旧版本号。
+
+跑完整离线回归时，先在 [Riverline 产品源码](https://github.com/tyRant-yun/riverline)运行 `npm ci` 和 `npm run rules:setup`，然后回到 Bot 仓运行 `.venv/Scripts/python.exe -m pytest -q`。默认读取同级 `riverline` 的规则进程和 TypeScript 合同，其他位置通过 `RIVERLINE_PRODUCT_ROOT` 指定。旧 B01/B02a 依赖对应的固定产品和本地收据，复现时另指定 `RIVERLINE_HU_PIO_PRODUCT_ROOT` 并遵循[历史实验说明](lab/hu_pio_v1/README.md)。
 
 六人参考另行打包，不覆盖 HU：运行 `.venv/Scripts/python.exe scripts/package-sixmax.py`，然后运行 `.venv/Scripts/python.exe -B -u adapters/riverline_sixmax/worker.py build/sixmax-core-v02`。协议及测试依赖见[六人任务包](docs/task-packs/sixmax-bot-2026-11-28.md)。
 
