@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Status](docs/STATUS.md) · [Documentation](docs/README.md)
 
-Riverline Bot contains the independent practice-opponent runtime, offline evaluation and product adapters for Riverline. It chooses actions from its own cards and public game events. It is **not** a postflop solver and does not claim GTO play. The [Windows workbench](https://github.com/tyRant-yun/riverline-releases) and [CFR/DCFR solver research](https://github.com/tyRant-yun/riverline-solver) live in separate repositories.
+Riverline Bot contains the independent practice-opponent runtime, offline evaluation and product adapters for Riverline. It chooses actions from its own cards and public game events. It is **not** a postflop solver and does not claim GTO play. The [Windows workbench](https://github.com/tyRant-yun/riverline/releases/latest) and [CFR/DCFR solver research](https://github.com/tyRant-yun/riverline-solver) live in separate repositories.
 
 | Area | Evidence and limits |
 | --- | --- |
