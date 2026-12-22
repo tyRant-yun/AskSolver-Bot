@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [当前状态](docs/STATUS.md) · [文档索引](docs/README.md)
 
-Riverline Bot 是独立的德州扑克练习对手运行时、离线评测与产品适配仓库。它根据自己的手牌及公开牌局事件选择动作，不负责求解研究树，也不声称提供 GTO 策略。要下载 Windows 工作台，去 [Riverline 发布仓](https://github.com/tyRant-yun/riverline-releases)；要看 CFR/DCFR 的求解实现和基准，去 [Riverline Solver](https://github.com/tyRant-yun/riverline-solver)。
+Riverline Bot 是独立的德州扑克练习对手运行时、离线评测与产品适配仓库。它根据自己的手牌及公开牌局事件选择动作，不负责求解研究树，也不声称提供 GTO 策略。要下载 Windows 工作台，去 [Riverline 正式版下载](https://github.com/tyRant-yun/riverline/releases/latest)；要看 CFR/DCFR 的求解实现和基准，去 [Riverline Solver](https://github.com/tyRant-yun/riverline-solver)。
 
 ## 目前能验证什么
 
