@@ -16,11 +16,13 @@ Riverline Bot contains the independent practice-opponent runtime, offline evalua
 ```powershell
 py -m venv .venv
 .venv/Scripts/python.exe -m pip install -r requirements-dev.txt
-.venv/Scripts/python.exe -m pytest -q --import-mode=importlib
+.venv/Scripts/python.exe -m pytest -q --import-mode=importlib tests/test_riverline_adapter_depth.py
 .venv/Scripts/python.exe scripts/package-core.py
 .venv/Scripts/python.exe adapters/riverline/worker.py build/core
 ```
 
 The last command starts a local worker that waits for JSONL input. Policy changes require a new version, new fingerprints and product integration checks. The six-max reference [uses its own package](docs/task-packs/sixmax-bot-2026-11-28.md) and does not replace the HU core.
+
+The full offline suite also exercises the workbench rules oracle and TypeScript contracts. In a clean clone of [Riverline](https://github.com/tyRant-yun/riverline), run `npm ci` and `npm run rules:setup`. Back in the Bot checkout, run `.venv/Scripts/python.exe -m pytest -q`. The default product path is a sibling clone named `riverline`. Set `RIVERLINE_PRODUCT_ROOT` explicitly if your product clone is elsewhere. For the historical B01/B02a checks, set `RIVERLINE_HU_PIO_PRODUCT_ROOT` to the fixed product checkout with the [recorded inputs](lab/hu_pio_v1/README.md).
 
 See the [development queue](docs/DEVELOPMENT.md), [historical baselines](docs/archive/README.md), [research records](reports/README.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Repository visibility is not an open-source license for the original policy.

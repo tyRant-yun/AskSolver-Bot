@@ -11,8 +11,10 @@ import subprocess
 from threading import Thread
 from uuid import uuid4
 
+from lab.product_rules import product_root, rules_command
+
 ROOT = Path(__file__).resolve().parents[2]
-PRODUCT = ROOT.parent / "poker_coach"
+PRODUCT = product_root()
 DECK = tuple(r + s for r in "23456789TJQKA" for s in "cdhs")
 
 
@@ -32,10 +34,7 @@ def fixed_deck(holes=None, board=None, seed=0):
 
 class RuleOracle:
     def __init__(self):
-        python = PRODUCT / ".venv-rules/Scripts/python.exe"
-        if not python.exists():
-            raise RuntimeError("Existing product PokerKit environment required; no auto-install")
-        self.child = subprocess.Popen([str(python), "-B", "-u", "engines/rules/helper.py"],
+        self.child = subprocess.Popen(rules_command(PRODUCT),
                                       cwd=PRODUCT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                       stderr=subprocess.DEVNULL,
                                       creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))

@@ -29,20 +29,20 @@ physical seats for both button rotations. Actual calls preserve the product serv
 history representation, including absent call amounts in BotReply. No history is
 silently repaired to improve Bot behavior.
 
-From this Bot source worktree, using the existing environment (replace `RUN_ID` with
-a unique name and use forward slashes in paths):
+Prepare a clean product checkout at `ed6f233ea9294ba4513dfe10933058a919566f8b` with its ignored research inputs, frozen installed Bot package, clean `verified-bot` copy, Node/tsx and Python environments. Run from this Bot checkout after setting the product path:
 
 ```powershell
-E:/riverline-bot/.venv/Scripts/python.exe -B -m lab.hu_pio_v1 baseline --spec lab/hu_pio_v1/specs/baseline.json --output E:/poker_coach/.data/reference-candidates/pio-pack3-20261130/bot-development-plan-v1/runs/RUN_ID
-E:/riverline-bot/.venv/Scripts/python.exe -B -m lab.hu_pio_v1 prices --spec lab/hu_pio_v1/specs/prices.json --output E:/poker_coach/.data/reference-candidates/pio-pack3-20261130/bot-development-plan-v1/runs/PRICE_RUN_ID
-E:/riverline-bot/.venv/Scripts/python.exe -B -m pytest -q --import-mode=importlib -p no:cacheprovider --basetemp E:/poker_coach/.data/reference-candidates/pio-pack3-20261130/bot-development-plan-v1/runs/RUN_ID/pytest tests/test_hu_pio_harness.py
+$env:RIVERLINE_HU_PIO_PRODUCT_ROOT = (Resolve-Path ../riverline-b01).Path
+$runs = Join-Path $env:RIVERLINE_HU_PIO_PRODUCT_ROOT '.data/reference-candidates/pio-pack3-20261130/bot-development-plan-v1/runs'
+$id = [guid]::NewGuid().ToString('N')
+.venv/Scripts/python.exe -B -m lab.hu_pio_v1 baseline --spec lab/hu_pio_v1/specs/baseline.json --output (Join-Path $runs "$id-b01")
+.venv/Scripts/python.exe -B -m lab.hu_pio_v1 prices --spec lab/hu_pio_v1/specs/prices.json --output (Join-Path $runs "$id-b02a")
+.venv/Scripts/python.exe -B -m pytest -q tests/test_hu_pio_harness.py tests/test_hu_pio_prices.py
 ```
 
-The checked-in spec targets the current local product and requires local ignored
-research inputs, the installed Bot package, the existing clean `verified-bot` copy,
-Node/tsx, and the product's existing Python environments. These inputs are not
-distributed through Git. On another machine, provide a reviewed spec with correct
-paths and independently verified input identities; do not remove hash checks.
+The checked-in spec describes the historical product. The path override controls
+where the existing spec is verified, including the allowed output location.
+The research inputs must come from the original local evidence archive.
 Both installed and clean diagnostic packages must match the same frozen core.
 Product rule/parent/contract/store files and the dependency lock are pinned by
 expected hashes as well as product HEAD, so same-commit working-tree drift fails closed.

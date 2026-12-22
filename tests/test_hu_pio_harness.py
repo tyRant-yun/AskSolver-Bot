@@ -1,19 +1,20 @@
 """Independent behavior checks of the B01 driver, not strategy-strength tests."""
 from copy import deepcopy
 import json
-import os
-from pathlib import Path
 import sys
 from time import perf_counter
 
 import pytest
 
-from lab.hu_pio_v1.baseline import SOURCE, deck_for, execute, read, verify_identity
+from lab.hu_pio_v1.baseline import (SOURCE, deck_for, execute, historical_product_root,
+                                    read, verify_identity)
 from lab.hu_pio_v1.harness import (DECK, PROVIDER, REQUEST_FIELDS, JsonProcess,
                                    ProductBot, ProtocolError, Rules, observation,
                                    play_hand, validate_action)
+from lab.product_rules import product_root
 
-PRODUCT = Path(os.environ.get('RIVERLINE_PRODUCT_ROOT', 'E:/poker_coach'))
+PRODUCT = product_root()
+BASELINE_SPEC = SOURCE / 'lab/hu_pio_v1/specs/baseline.json'
 
 
 @pytest.fixture
@@ -27,7 +28,7 @@ def rules():
 
 @pytest.fixture
 def bot():
-    value = ProductBot(PRODUCT)
+    value = ProductBot(historical_product_root(read(BASELINE_SPEC)))
     try:
         yield value
     finally:
@@ -172,8 +173,8 @@ def test_invalid_actions_are_rejected_before_rule_mutation():
             validate_action(action, legal)
 
 
-def test_package_tampering_and_output_reuse_fail_closed(tmp_path):
-    spec_path = SOURCE / 'lab/hu_pio_v1/specs/baseline.json'
+def test_package_tampering_and_output_reuse_fail_closed(tmp_path, monkeypatch):
+    spec_path = BASELINE_SPEC
     spec = read(spec_path)
     broken = deepcopy(spec)
     broken['coreHashes']['hu_bot/poker.py'] = '0' * 64
@@ -185,8 +186,9 @@ def test_package_tampering_and_output_reuse_fail_closed(tmp_path):
         verify_identity(drift)
     with pytest.raises(ValueError, match='declared isolated'):
         execute('coverage', spec_path,
-                PRODUCT / spec['outputRoot'] / '..' / 'forbidden-outside-runs')
+                historical_product_root(spec) / spec['outputRoot'] / '..' / 'forbidden-outside-runs')
     # An existing output must be rejected even before any input is touched.
+    monkeypatch.delenv('RIVERLINE_HU_PIO_PRODUCT_ROOT', raising=False)
     local = dict(spec, outputRoot=str(tmp_path), productRoot=str(PRODUCT))
     file = tmp_path / 'spec.json'
     file.write_text(json.dumps(local), encoding='utf-8')
