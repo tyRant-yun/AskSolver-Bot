@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 PROVIDER = "sixmax-reference/0.2"
+ADAPTER_REVISION = 2
 FILES = frozenset("sixmax_bot/" + name for name in (
     "__init__.py", "contracts.py", "context.py", "cards.py", "reference.py", "preflop.py",
     "postflop.py", "runtime.py", "equity.py", "data/reference-100bb-v1.json", "data/source-v1.json",
@@ -36,6 +37,7 @@ def load_source():
     source = strict_json((here / "source.json").read_bytes())
     if (source.get("schema") != "sixmax-package/1" or source.get("id") != PROVIDER
             or source.get("version") != "0.2.0" or source.get("contract") != "riverline-bot/2"
+            or source.get("adapterRevision") != ADAPTER_REVISION
             or source.get("strengthVerified") is not False
             or source.get("strategyStatus") != "experimental-hand-authored"
             or set(source.get("files", {})) != FILES

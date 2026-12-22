@@ -27,7 +27,7 @@ py -m venv .venv
 
 跑完整离线回归时，先在 [Riverline 产品源码](https://github.com/tyRant-yun/riverline)运行 `npm ci` 和 `npm run rules:setup`，然后回到 Bot 仓运行 `.venv/Scripts/python.exe -m pytest -q`。默认读取同级 `riverline` 的规则进程和 TypeScript 合同，其他位置通过 `RIVERLINE_PRODUCT_ROOT` 指定。旧 B01/B02a 依赖对应的固定产品和本地收据，复现时另指定 `RIVERLINE_HU_PIO_PRODUCT_ROOT` 并遵循[历史实验说明](lab/hu_pio_v1/README.md)。
 
-六人参考另行打包，不覆盖 HU：运行 `.venv/Scripts/python.exe scripts/package-sixmax.py`，然后运行 `.venv/Scripts/python.exe -B -u adapters/riverline_sixmax/worker.py build/sixmax-core-v02`。协议及测试依赖见[六人任务包](docs/task-packs/sixmax-bot-2026-11-28.md)。
+六人参考单独打包。运行 `.venv/Scripts/python.exe scripts/package-sixmax.py`，然后运行 `.venv/Scripts/python.exe -B -u adapters/riverline_sixmax/worker.py build/sixmax-core-v02-r2`。新清单带适配器修订号，旧的 0.2.0 包仍由其对应源码提交读取。协议及测试依赖见[六人任务包](docs/task-packs/sixmax-bot-2026-11-28.md)。
 
 ## 开发与证据
 
