@@ -1,8 +1,8 @@
-# Riverline HU Bot
+# AskSolver Bot
 
 [简体中文](README.md) · [Status](docs/STATUS.md) · [Documentation](docs/README.md)
 
-Riverline Bot contains the independent practice-opponent runtime, offline evaluation and product adapters for Riverline. It chooses actions from its own cards and public game events. It is **not** a postflop solver and does not claim GTO play. The [Windows workbench](https://github.com/tyRant-yun/riverline/releases/latest) and [CFR/DCFR solver research](https://github.com/tyRant-yun/riverline-solver) live in separate repositories.
+AskSolver Bot contains the independent practice-opponent runtime, offline evaluation and product adapters for Riverline. It chooses actions from its own cards and public game events. It is **not** a postflop solver and does not claim GTO play. The [Windows workbench](https://github.com/tyRant-yun/asksolver/releases/latest) and [CFR/DCFR solver research](https://github.com/tyRant-yun/asksolver-core) live in separate repositories.
 
 | Area | Evidence and limits |
 | --- | --- |
@@ -23,6 +23,6 @@ py -m venv .venv
 
 The last command starts a local worker that waits for JSONL input. Policy changes require a new version, new fingerprints and product integration checks. The six-max reference [uses its own package](docs/task-packs/sixmax-bot-2026-11-28.md) and does not replace the HU core.
 
-The full offline suite also exercises the workbench rules oracle and TypeScript contracts. In a clean clone of [Riverline](https://github.com/tyRant-yun/riverline), run `npm ci` and `npm run rules:setup`. Back in the Bot checkout, run `.venv/Scripts/python.exe -m pytest -q`. The default product path is a sibling clone named `riverline`. Set `RIVERLINE_PRODUCT_ROOT` explicitly if your product clone is elsewhere. For the historical B01/B02a checks, set `RIVERLINE_HU_PIO_PRODUCT_ROOT` to the fixed product checkout with the [recorded inputs](lab/hu_pio_v1/README.md).
+The full offline suite also exercises the workbench rules oracle and TypeScript contracts. In a clean clone of [AskSolver](https://github.com/tyRant-yun/asksolver), run `npm ci` and `npm run rules:setup`. Back in the Bot checkout, run `.venv/Scripts/python.exe -m pytest -q`. The default product path is a sibling clone named `asksolver`. Set `ASKSOLVER_PRODUCT_ROOT` explicitly if your product clone is elsewhere. For the historical B01/B02a checks, set `RIVERLINE_HU_PIO_PRODUCT_ROOT` to the fixed product checkout with the [recorded inputs](lab/hu_pio_v1/README.md).
 
 See the [development queue](docs/DEVELOPMENT.md), [historical baselines](docs/archive/README.md), [research records](reports/README.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Repository visibility is not an open-source license for the original policy.
