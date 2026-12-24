@@ -1,6 +1,6 @@
 # Bot开发约定
 
-换环境先读[接续入口](docs/HANDOFF-2026-12-04.md)，再查[状态](docs/STATUS.md)、[开发队列](docs/DEVELOPMENT.md)和[来源清单](provenance/baseline.json)。历史文档在 `docs/archive`，原始研究收据在 `reports`；它们不是当前任务或强度证明。
+新 Session 先确认本仓 `origin/main`、工作树与用户任务。按需查[状态](docs/STATUS.md)、[开发队列](docs/DEVELOPMENT.md)；冻结来源查[来源清单](provenance/baseline.json)，产品集成 pin 查[产品组件锁](https://github.com/tyRant-yun/AskSolver/blob/main/components.lock.json)或对应发行 tag 中的同名文件。[2026-12-04 交接](docs/HANDOFF-2026-12-04.md)、`docs/archive` 和 `reports` 只用于追溯，不是当前任务、运行版本或强度证明。
 
 本仓库是独立开发副本，原始冻结来源保留。策略/适配器变更在新分支/版本完成；产品固定快照按精确提交集成，五文件核心保留发行字节，变化须更新版本与允许指纹。
 
