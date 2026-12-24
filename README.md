@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [当前状态](docs/STATUS.md) · [文档索引](docs/README.md)
 
-AskSolver Bot 是独立的德州扑克练习对手运行时、离线评测与产品适配仓库。它根据自己的手牌及公开牌局事件选择动作，不负责求解研究树，也不声称提供 GTO 策略。要下载 Windows 工作台，去 [AskSolver 正式版下载](https://github.com/tyRant-yun/asksolver/releases/latest)；要看 CFR/DCFR 的求解实现和基准，去 [AskSolver Core](https://github.com/tyRant-yun/asksolver-core)。
+AskSolver Bot 是独立的德州扑克练习对手运行时、离线评测与产品适配仓库。它根据自己的手牌及公开牌局事件选择动作，不负责求解研究树，也不声称提供 GTO 策略。要下载 Windows 工作台，去 [AskSolver 正式版下载](https://github.com/tyRant-yun/AskSolver/releases/latest)；要看 CFR/DCFR 的求解实现和基准，去 [AskSolver Core](https://github.com/tyRant-yun/AskSolver-Core)。
 
 ## 目前能验证什么
 
@@ -25,7 +25,7 @@ py -m venv .venv
 
 最后一条启动本地 worker，等待标准输入 JSONL。`build/core/` 是产品集成用的固定五文件包。若改策略，必须更新版本与指纹，再验收产品适配，不能沿用旧版本号。
 
-跑完整离线回归时，先在 [AskSolver 产品源码](https://github.com/tyRant-yun/asksolver)运行 `npm ci` 和 `npm run rules:setup`，然后回到 Bot 仓运行 `.venv/Scripts/python.exe -m pytest -q`。默认读取同级 `asksolver` 的规则进程和 TypeScript 合同，其他位置通过 `ASKSOLVER_PRODUCT_ROOT` 指定。旧 B01/B02a 依赖对应的固定产品和本地收据，复现时另指定 `RIVERLINE_HU_PIO_PRODUCT_ROOT` 并遵循[历史实验说明](lab/hu_pio_v1/README.md)。
+跑完整离线回归时，先在 [AskSolver 产品源码](https://github.com/tyRant-yun/AskSolver)运行 `npm ci` 和 `npm run rules:setup`，然后回到 Bot 仓运行 `.venv/Scripts/python.exe -m pytest -q`。默认读取同级 `asksolver` 的规则进程和 TypeScript 合同，其他位置通过 `ASKSOLVER_PRODUCT_ROOT` 指定。旧 B01/B02a 依赖对应的固定产品和本地收据，复现时另指定 `RIVERLINE_HU_PIO_PRODUCT_ROOT` 并遵循[历史实验说明](lab/hu_pio_v1/README.md)。
 
 六人参考另行打包，不覆盖 HU：运行 `.venv/Scripts/python.exe scripts/package-sixmax.py`，然后运行 `.venv/Scripts/python.exe -B -u adapters/riverline_sixmax/worker.py build/sixmax-core-v02`。协议及测试依赖见[六人任务包](docs/task-packs/sixmax-bot-2026-11-28.md)。
 
