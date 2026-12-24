@@ -17,10 +17,10 @@
 - pytest：MIT；Ruff：MIT。
 
 打包镜像保留 pip 安装后的 dist-info / licenses，不移除依赖许可文件。
-未给用户原创策略自动指定新的开源许可证；策略所有权与发布许可由用户决定。
+历史记录：此前未给原创策略自动指定开源许可证。目前仓库所有者已明确授权其原创程序代码采用 [AGPL-3.0-or-later](LICENSE)，独立策略数据、外部来源及授权未知材料不自动重新许可，详见[当前许可范围](LICENSE-SCOPE.md)。
 
 六人参考候选 `sixmax-reference/0.1` 的开池表与策略为本仓原创工程种子，无外部图表授权/数值质量声明。`sixmax_bot/cards.py` 仅从本仓冻结 `submission/hu_bot/poker.py` 提取 `straight_high`、`evaluate`、`hand_class` 基础函数，未复用HU评分/范围/策略；原始字节哈希与许可状态见 `sixmax_bot/data/source-v0.json`。六人实时路径仅用Python标准库；Treys仍只作开发oracle，PokerKit测试通过产品既有环境运行，不进入六人包。
 
 离线公开对照增加 [PyPokerEngine](https://github.com/ishikota/PyPokerEngine) 原始样例及其牌型/抽样依赖（MIT，copyright 2016 ishikota），固定 `a52a048a15da276005eca4acae96fb6eeb4dc034`。九份源码原样保留于 `references/pypokerengine-a52a048`，含 `LICENSE.md` 和逐文件指纹；仅由 `lab/sixmax` 适配调用，不打入候选运行包，也未安装其发行。真实Solver核验通过既有独立进程调用固定AGPL上游，保留Solver仓已有许可，不把算法或许可证迁入Bot实时包。
 
-六人0.2的联合未知牌/当前价格check-down参考模型为本仓原创，参数与假设见 `sixmax_bot/data/model-v1.json`，没有采用外部已解范围或复制HU策略。原0.1包/适配器/评估源码冻结在 `references/sixmax-reference-0.1`，仍由原所有者控制，不新增开源授权。
+六人0.2的联合未知牌/当前价格check-down参考模型为本仓原创，参数与假设见 `sixmax_bot/data/model-v1.json`，没有采用外部已解范围或复制HU策略。原0.1包/适配器/评估源码冻结在 `references/sixmax-reference-0.1`，其冻结历史字节与当时许可状态保持不变，当前自研程序代码许可按[许可范围](LICENSE-SCOPE.md)。
