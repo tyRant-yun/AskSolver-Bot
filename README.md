@@ -33,4 +33,4 @@ py -m venv .venv
 
 - [开发顺序](docs/DEVELOPMENT.md) · [换环境接续](docs/HANDOFF-2026-12-04.md)
 - [历史基线和旧说明](docs/archive/README.md) · [原始研究记录](reports/README.md)
-- [第三方记录](THIRD_PARTY_NOTICES.md)。仓库可见性并不授予原创策略开源许可；第三方组件按各自许可处理。
+- [许可范围](LICENSE-SCOPE.md) · [AGPL-3.0-or-later](LICENSE) · [第三方记录](THIRD_PARTY_NOTICES.md)。自研程序开放源码；第三方代码与独立策略数据保留各自许可。
