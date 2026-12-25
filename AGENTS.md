@@ -9,3 +9,7 @@
 运行相关pytest及产品适配验证，来源/历史结果不冒充当前实测。文档变更只需链接、归档、命令和固定核心完整性检查。
 
 不提交token、私人牌谱、环境、日志、镜像和构建目录。保留第三方许可，不自动连接平台、参赛上传或覆盖冻结来源。Git提交/推送按用户当前任务授权执行，不强推或移动旧标签。
+
+## PR decision and evidence discipline / PR 决策与证据
+
+Before changing behavior, consult prior decisions and relevant benchmark/evaluation evidence. Complete the [PR template](.github/pull_request_template.md): Know Why, Know How, what existing mechanisms and guarantees are reused or replaced, evidence applicability, affected regression checks, and unverified items. Do not conflate interface/fixture success with actual policy quality, robustness or performance. Small changes can skip unrelated checks with explicit rationale. / 先查历史设计意图、可复用实现与实验边界。PR 写清依据、取舍、核心代码、回归和实际验收；不能把绿色测试或单个小样本冒充真实产品质量。
