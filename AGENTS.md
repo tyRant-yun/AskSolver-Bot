@@ -1,15 +1,8 @@
-# Bot开发约定
+# AskSolver Bot
 
-新 Session 先确认本仓 `origin/main`、工作树与用户任务。按需查[状态](docs/STATUS.md)、[开发队列](docs/DEVELOPMENT.md)；冻结来源查[来源清单](provenance/baseline.json)，产品集成 pin 查[产品组件锁](https://github.com/tyRant-yun/AskSolver/blob/main/components.lock.json)或对应发行 tag 中的同名文件。[2026-12-04 交接](docs/HANDOFF-2026-12-04.md)、`docs/archive` 和 `reports` 只用于追溯，不是当前任务、运行版本或强度证明。
+按用户给定目标持续推进。核实当前分支与已有改动，自主选择实现、验证和修复路径，解决影响交付的相邻问题。仅在权限、共享契约或关键取舍需要协调时升级。收口后交接结果、证据与实质缺口。历史任务和报告只用于追溯。
 
-本仓库是独立开发副本，原始冻结来源保留。策略/适配器变更在新分支/版本完成；产品固定快照按精确提交集成，五文件核心保留发行字节，变化须更新版本与允许指纹。
-
-只接受自己的私牌和公开事件，明确整数raise-to语义。旧实时策略不依赖LLM、HTTP、数据库或外部Solver；新provider可按产品新版设计使用本地脱敏数值核，不能读取研究答案库或产品HTTP。旧父层合法保底保持原义，新正式provider无合格策略时显式暂停，不调用旧启发式；时限、迟到隔离仍为硬门。工程合法、局部行为、行动价值、整体强度和平台状态分别记录。六人能力独立验收。
-
-运行相关pytest及产品适配验证，来源/历史结果不冒充当前实测。文档变更只需链接、归档、命令和固定核心完整性检查。
-
-不提交token、私人牌谱、环境、日志、镜像和构建目录。保留第三方许可，不自动连接平台、参赛上传或覆盖冻结来源。Git提交/推送按用户当前任务授权执行，不强推或移动旧标签。
-
-## PR decision and evidence discipline / PR 决策与证据
-
-Before changing behavior, consult prior decisions and relevant benchmark/evaluation evidence. Complete the [PR template](.github/pull_request_template.md): Know Why, Know How, what existing mechanisms and guarantees are reused or replaced, evidence applicability, affected regression checks, and unverified items. Do not conflate interface/fixture success with actual policy quality, robustness or performance. Small changes can skip unrelated checks with explicit rationale. / 先查历史设计意图、可复用实现与实验边界。PR 写清依据、取舍、核心代码、回归和实际验收；不能把绿色测试或单个小样本冒充真实产品质量。
+- 按需查[状态](docs/STATUS.md)、[开发队列](docs/DEVELOPMENT.md)和[冻结来源](provenance/baseline.json)。保留原始来源、五文件核心身份及许可。新策略独立版本化，产品按[精确提交](https://github.com/tyRant-yun/AskSolver/blob/main/components.lock.json)接入。
+- 策略只看己方私牌与公开事件，使用整数 raise-to。隔离研究答案、产品 HTTP、超时与迟到结果。旧实时路径保持离线与合法保底，新正式 provider 仅用脱敏本地数值核，覆盖不足时显式暂停。
+- 按风险选一次能暴露回归的 pytest 或产品路径。接口合法、决策价值、整体强度和六人能力分别举证。同条件复用，纯文档查链接即可。
+- 不提交密钥、私人牌谱、环境或运行产物。连接平台、上传参赛、合并或发布依用户授权。
