@@ -1,13 +1,13 @@
 # 历史研究收据
 
-本目录来自 v2.2.2 源码发行，包含旧版本 JSON 结果与分析脚本。除下列重复文件外，原路径和字节供历史工具复核。文件名里的“最新”“完成”只指对应实验日期与模型，不代表当前策略强度或平台状态。
+本目录来自 v2.2.2 源码发行，包含旧版本 JSON 结果与分析脚本。当前保留决策、反例与核心收据；已退役原件及逐文件指纹见[归档清单](retired-artifacts.json)，按其中不可变提交复核。文件名里的“最新”“完成”只指对应实验日期与模型，不代表当前策略强度或平台状态。
 
 当前状态在[STATUS](../docs/STATUS.md)，开发队列在[DEVELOPMENT](../docs/DEVELOPMENT.md)。旧Markdown中的候选路径、环境和相对链接可能依赖原工作区，不能直接照搬为本仓库操作步骤；原始来源与Git历史可追溯。
 
-`tmp-baseline-out.json` 与 [v1.9.2 独立容器性能收据](independent-container-performance-v1.9.2.json)字节相同，SHA-256 均为 `7c83306f45e5a2d815d96355d23ddfc99583b9f0630bd9446679927d14f1aafd`。按现有文件名读取同一证据。重建完整的历史导入时，使用 [冻结清单所在提交](https://github.com/tyRant-yun/riverline-bot/tree/ddb47009359b1c73853e14a0743ce2c062e789de)还原临时文件原路径。
+`tmp-baseline-out.json` 与 [v1.9.2 独立容器性能收据](https://github.com/tyRant-yun/AskSolver-Bot/blob/d6bfc36df34c27d9c7fbc32db3763ded36f58d7b/reports/independent-container-performance-v1.9.2.json)字节相同，SHA-256 均为 `7c83306f45e5a2d815d96355d23ddfc99583b9f0630bd9446679927d14f1aafd`。按现有文件名读取同一证据。重建完整的历史导入时，使用 [冻结清单所在提交](https://github.com/tyRant-yun/riverline-bot/tree/ddb47009359b1c73853e14a0743ce2c062e789de)还原临时文件原路径。
 
 - `tmp-baseline-err.txt` 是空的标准错误重定向。
-- `v2-preflop-1326-audit-v2.2.0.stdout.json` 与[正式 JSON 收据](v2-preflop-1326-audit-v2.2.0.json)逐字段一致。需要原 stdout 字节时，从上述固定提交恢复。
+- `v2-preflop-1326-audit-v2.2.0.stdout.json` 与[正式 JSON 收据](https://github.com/tyRant-yun/AskSolver-Bot/blob/d6bfc36df34c27d9c7fbc32db3763ded36f58d7b/reports/v2-preflop-1326-audit-v2.2.0.json)逐字段一致。需要原 stdout 字节时，从上述固定提交恢复。
 
 | 想复核的问题 | 原始材料与入口 |
 | --- | --- |
@@ -34,3 +34,7 @@ git archive --format=zip --output=preflop-price-edges-history.zip 276cfe900bccca
 ```
 
 归档前已从该固定提交直接读取原件，并逐字节比较当前文件及 SHA-256。首次冻结来源的依赖、模型限制和其他历史报告均不因本次清理改变。
+
+## 恢复本批退役原件
+
+当前产品的策略和包清单不依赖这些历史输出。旧归档、旧实验或整棵历史源码需要原始目录时，在另一目录检出清单中的完整提交；不要将当前树当成旧源码包。只读取一个原件可用 `git show d6bfc36df34c27d9c7fbc32db3763ded36f58d7b:<path>`；导出二进制建议使用 `git archive --format=zip --output=history.zip d6bfc36df34c27d9c7fbc32db3763ded36f58d7b -- <path>`，解包后按清单 SHA-256 核验。历史 Docker 镜像或未提交输入不能从指纹逆推出。
