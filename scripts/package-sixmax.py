@@ -11,14 +11,15 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from adapters.riverline_sixmax.integrity import (  # noqa: E402 -- standalone script bootstrap
-    ADAPTER_FILES, FILES, digest, load_source, verify_package,
+    ADAPTER_FILES, ADAPTER_REVISION, FILES, digest, load_source, verify_package,
 )
 
 
 def refresh_source():
     here = ROOT / "adapters/riverline_sixmax"
     source = {"schema": "sixmax-package/1", "id": "sixmax-reference/0.2", "version": "0.2.0",
-              "contract": "riverline-bot/2", "strategyStatus": "experimental-hand-authored",
+              "contract": "riverline-bot/2", "adapterRevision": ADAPTER_REVISION,
+              "strategyStatus": "experimental-hand-authored",
               "strengthVerified": False,
               "files": {name: digest(ROOT / name) for name in sorted(FILES)},
               "adapterFiles": {name: digest(here / name) for name in sorted(ADAPTER_FILES)}}
@@ -56,7 +57,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-source", action="store_true",
                         help="explicitly regenerate this new candidate's manifest; never touches HU")
-    parser.add_argument("--output", type=Path, default=ROOT / "build/sixmax-core-v02")
+    parser.add_argument("--output", type=Path,
+                        default=ROOT / f"build/sixmax-core-v02-r{ADAPTER_REVISION}")
     args = parser.parse_args()
     if args.refresh_source:
         refresh_source()

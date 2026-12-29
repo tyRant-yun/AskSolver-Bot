@@ -3,6 +3,7 @@
   "id": "sixmax-reference/0.2",
   "version": "0.2.0",
   "contract": "riverline-bot/2",
+  "adapterRevision": 2,
   "strategyStatus": "experimental-hand-authored",
   "strengthVerified": false,
   "files": {
@@ -20,8 +21,8 @@
     "sixmax_bot/runtime.py": "1e11f3a33860441cbc2231754a860fcfbfe5697265167fbb198eac2b1df625c0"
   },
   "adapterFiles": {
-    "client.py": "411053706ec62a6ed6c59e1ed9c497ac9cab70a8e667c76680f0c39bffdcdc7c",
-    "integrity.py": "f2956390f187966150b1dd22cb2fb3dbcf23489c4405cc4ece04204e0257f4db",
+    "client.py": "1a9f1e663da88622eb97f6fb6ba1f14fb44ca1b46371e032f3ec495b4407ede3",
+    "integrity.py": "a95e4f4a06f1e60c08cdcea70f5795d8f579531d0e27cc3770fee82e423dc4e4",
     "worker.py": "bd80b46d876851a2ee761c06e0cb23e5a9ef620fc8780625cdb7a2882bc31300"
   }
 }
